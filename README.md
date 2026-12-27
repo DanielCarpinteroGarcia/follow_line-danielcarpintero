@@ -1,3 +1,16 @@
+# Robotics - Sistemas Inteligentes
+
+Repositorio que contiene las prácticas de robótica.
+
+## Prácticas
+
+| Práctica | Descripción |
+|---|---|
+| [01 - Follow Line](#follow-line) | Seguimiento autónomo de una línea roja mediante un controlador PID. |
+| [02 - Rescue People](./rescue_people_danielcarpintero/) | Búsqueda autónoma y detección de personas mediante un dron y visión artificial. |
+
+---
+
 # Follow Line
 
 El objetivo es conseguir que un coche autónomo siga una línea roja y complete una vuelta al circuito en el menor tiempo posible, sin salirse de la pista.
