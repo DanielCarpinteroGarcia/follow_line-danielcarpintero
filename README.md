@@ -1,7 +1,3 @@
-# Robotics - Sistemas Inteligentes
-
-Repositorio que contiene las prácticas de robótica.
-
 ## Prácticas
 
 | Práctica | Descripción |
