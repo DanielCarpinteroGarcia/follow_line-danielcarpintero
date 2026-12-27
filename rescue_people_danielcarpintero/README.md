@@ -1,6 +1,6 @@
 # Rescue People
 
-**Daniel Carpintero García · Robótica · Máster en Sistemas Inteligentes · Universitat Jaume I**
+**Daniel Carpintero García**
 
 El objetivo de esta práctica es que un dron despegue desde una plataforma, busque a las personas que se encuentran en el mar y guarde una ubicación aproximada de cada detección para facilitar un rescate posterior.
 
@@ -30,11 +30,11 @@ Deja abierta la terminal durante la práctica. Cuando aparezca el mensaje `Liste
 
 ### 2. Abrir el ejercicio en Unibotics
 
-1. Accede a [Unibotics](https://unibotics.org/) y abre el ejercicio **Rescue People** de la sección de drones.
-2. Selecciona la conexión **Local ROS2 (Robotics Backend)** y conecta el simulador.
-3. Espera a que se cargue el escenario con el dron sobre la plataforma.
-4. Copia el contenido de [code.py](./code.py) en el editor de Python del ejercicio. El archivo de la raíz del repositorio corresponde a la práctica Follow Line.
-5. Inicia la ejecución. El dron despegará y comenzará el recorrido automáticamente.
+1. Acceder a [Unibotics](https://unibotics.org/) y abre el ejercicio **Rescue People** de la sección de drones.
+2. Seleccionar la conexión **Local ROS2 (Robotics Backend)** y conecta el simulador.
+3. Esperar a que se cargue el escenario con el dron sobre la plataforma.
+4. Copiar el contenido de [code.py](./code.py) en el editor de Python del ejercicio. El archivo de la raíz del repositorio corresponde a la práctica Follow Line.
+5. Iniciar la ejecución. El dron despegará y comenzará el recorrido automáticamente.
 
 El código utiliza `HAL` para controlar el dron y leer sus sensores, `WebGUI` para mostrar las cámaras y `Frequency` para regular el bucle. El procesamiento de imágenes se realiza con OpenCV y NumPy dentro del entorno del ejercicio.
 
@@ -49,8 +49,6 @@ El panel izquierdo muestra la cámara inferior con el resultado del detector. El
 | `CANDIDATA` en amarillo | La región ha pasado el filtro de color y tamaño, pero Haar no ha confirmado una cara centrada en ella. |
 | `CARA Z1` en verde | El detector ha encontrado una cara y la ha asociado a la zona 1. |
 | `Zonas 3` | Se han acumulado tres zonas durante la ejecución. |
-
-Para repetir la prueba desde las mismas condiciones, detén la ejecución y reinicia el escenario con el dron en la plataforma. Si la conexión se queda en `Connecting`, comprueba que el contenedor sigue activo mediante `docker ps` y que has seleccionado la conexión local.
 
 ## Cómo funciona el programa
 
@@ -192,14 +190,6 @@ Los siguientes datos corresponden a la ejecución de las capturas 07 a 10. Las p
 Probar 18 giros sobre toda la imagen en cada iteración habría supuesto repetir el análisis de grandes zonas de agua. Para reducir ese trabajo, el programa gira únicamente recortes de 128 × 128 píxeles. Si la máscara no encuentra regiones válidas, se evita por completo la llamada al clasificador.
 
 Además, si la cámara devuelve exactamente la misma imagen, se reutiliza el resultado anterior. El bucle tiene una frecuencia objetivo de 5 Hz mediante `Frequency.tick(5)`. La cantidad de imágenes nuevas analizadas por segundo depende de la cámara y del tiempo de procesamiento.
-
-### Alcance de los resultados
-
-Completar los 13 puntos demuestra que el dron ha seguido la ruta programada. La separación entre pasadas puede dejar áreas fuera del campo de visión de la cámara. Las tres zonas registradas tampoco permiten calcular qué porcentaje de las personas del escenario se ha localizado.
-
-El radio de agrupación introduce otro margen de error. Dos personas cercanas podrían acabar en una misma zona al observarlas en momentos distintos. También podría registrarse una misma persona dos veces si las posiciones del dron están suficientemente separadas.
-
-Para medir mejor el rendimiento, se podría repetir el vuelo varias veces, anotar la duración de cada misión y comparar las ubicaciones obtenidas con las posiciones reales de las personas en Gazebo. Para comprobar el aterrizaje, hay que dejar la simulación en marcha hasta que la consola muestre `Fin de la mision. Zonas registradas` y el listado de coordenadas.
 
 ## Conclusión
 
